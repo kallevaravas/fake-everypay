@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * The fake's worker. Once a second it gives the bank's later answer to the payments that are due ("the bank confirms
+ * later") and sends the callbacks that are due: new ones in async mode, and retries. The Docker image starts it beside
+ * the web server. `php bin/worker --once` runs one round.
+ */
+
+require __DIR__ . '/../src/autoload.php';
+
+$app = FakeEveryPay\App::fromEnvironment();
+$once = in_array('--once', $argv, true);
+
+do {
+    try {
+        $done = $app->tick();
+        if ($done['advanced'] > 0 || $done['delivered'] > 0) {
+            fwrite(STDOUT, sprintf("fake-everypay worker: %d bank answers, %d callbacks\n", $done['advanced'], $done['delivered']));
+        }
+    } catch (\Throwable $error) {
+        fwrite(STDERR, 'fake-everypay worker: ' . $error->getMessage() . "\n");
+    }
+    if (!$once) {
+        sleep(1);
+    }
+} while (!$once);

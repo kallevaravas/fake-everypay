@@ -1,0 +1,51 @@
+{
+    "name": "kallevaravas/fake-everypay",
+    "description": "A local stand-in for EveryPay's payment API v4, for developing and testing an e-shop without EveryPay keys. No money moves.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["everypay", "payments", "payment-gateway", "fake", "mock", "testing", "e2e", "estonia", "open-banking"],
+    "homepage": "https://github.com/kallevaravas/fake-everypay",
+    "authors": [
+        {
+            "name": "Kalle H. Väravas",
+            "homepage": "https://github.com/kallevaravas"
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "FakeEveryPay\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FakeEveryPay\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv PHP_CLI_SERVER_WORKERS=4",
+            "php -S 127.0.0.1:8080 -t public public/index.php"
+        ],
+        "worker": [
+            "Composer\\Config::disableProcessTimeout",
+            "php bin/worker"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,13 @@
+.git
+.github
+docs
+.phpunit.cache
+vendor
+tests
+*.md
+!README.md
+compose.yaml
+phpstan.neon.dist
+phpunit.xml.dist
+composer.json
+composer.lock
